@@ -13,6 +13,5 @@ namespace Course.Interface
         List<T> GetAll();
         T GetById(int id);
         void Delete(int id);
-        void Create(Teacher teacher1);
     }
 }

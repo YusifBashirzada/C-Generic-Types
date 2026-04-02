@@ -8,8 +8,7 @@ namespace Course.Models
 {
     public class Subject
     {
-        public int id { get; set; }
-        public int identificator { get; set; }
+        public int Id { get; set; }
         public string name { get; set; }
         public int hour { get; set; }
     }

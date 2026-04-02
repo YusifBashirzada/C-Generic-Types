@@ -10,24 +10,28 @@ namespace Course.Implements
 {
     public class SubjectAction : IAction<Subject>
     {
+        List<Subject> _subjects = new List<Subject>();
         public void Create(Subject model)
         {
-            throw new NotImplementedException();
+            _subjects.Add(model);
+            Console.WriteLine($"{model.name} subject added succesfully!");
         }
 
         public void Delete(int id)
         {
-            throw new NotImplementedException();
+            var subject = _subjects.FirstOrDefault(s => s.Id == id);
+            Console.WriteLine($"{subject.name} removed succesfully!");
+            _subjects.Remove(subject);
         }
 
         public List<Subject> GetAll()
         {
-            throw new NotImplementedException();
+            return _subjects;
         }
 
         public Subject GetById(int id)
         {
-            throw new NotImplementedException();
+            return _subjects.FirstOrDefault(s => s.Id == id);
         }
     }
 }

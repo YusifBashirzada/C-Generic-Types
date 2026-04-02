@@ -11,28 +11,28 @@ namespace Course.Implements
 {
     public class TeacherAction : IAction<Teacher>
     {
-        List<Teacher> Teachers = new List<Teacher>();
+        List<Teacher> _teachers = new List<Teacher>();
         public void Create(Teacher model)
         {
-            Teachers.Add(model);
+            _teachers.Add(model);
             Console.WriteLine($"{model.firstname} Teacher added succesfully!");
         }
 
         public void Delete(int id)
         {
-            var teacher = Teachers.FirstOrDefault(t => t.id == id);
+            var teacher = _teachers.FirstOrDefault(t => t.Id == id);
             Console.WriteLine($"{teacher.firstname} Teacher removed succesfully!");
-            Teachers.Remove(teacher);
+            _teachers.Remove(teacher);
         }
 
         public List<Teacher> GetAll()
         {
-            return Teachers;
+            return _teachers;
         }
 
         public Teacher GetById(int id)
         {
-            return Teachers.FirstOrDefault(t => t.id == id);
+            return _teachers.FirstOrDefault(t => t.Id == id);
         }
     }
 }
